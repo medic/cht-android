@@ -45,6 +45,8 @@ public class MedicAndroidJavascriptTest {
 	private ConnectivityManager connectivityManagerMock;
 	@Mock
 	private Network networkMock;
+	@Mock
+	private NetworkInfo networkInfoMock;
 
 	private MedicAndroidJavascript medicAndroidJavascript;
 
@@ -60,7 +62,7 @@ public class MedicAndroidJavascriptTest {
 		when(parentMock.getPackageManager()).thenReturn(packageManagerMock);
 		when(packageManagerMock.getPackageInfo(packageInfo.packageName, 0)).thenReturn(packageInfo);
 
-		when(connectivityManagerMock.getActiveNetworkInfo()).thenReturn(mock(NetworkInfo.class));
+		when(connectivityManagerMock.getActiveNetworkInfo()).thenReturn(networkInfoMock);
 		when(connectivityManagerMock.getActiveNetwork()).thenReturn(networkMock);
 
 		medicAndroidJavascript = new MedicAndroidJavascript(parentMock);
