@@ -291,11 +291,13 @@ public class MedicAndroidJavascript {
 			JSONObject networkObject = new JSONObject();
 			if (netInfo != null && Build.VERSION.SDK_INT > Build.VERSION_CODES.M) {
 				NetworkCapabilities networkCapabilities = connectivityManager.getNetworkCapabilities(connectivityManager.getActiveNetwork());
-				int downSpeed = networkCapabilities.getLinkDownstreamBandwidthKbps();
-				int upSpeed = networkCapabilities.getLinkUpstreamBandwidthKbps();
-				networkObject
-						.put("downSpeed", downSpeed)
-						.put("upSpeed", upSpeed);
+				if (networkCapabilities != null) {
+					int downSpeed = networkCapabilities.getLinkDownstreamBandwidthKbps();
+					int upSpeed = networkCapabilities.getLinkUpstreamBandwidthKbps();
+					networkObject
+							.put("downSpeed", downSpeed)
+							.put("upSpeed", upSpeed);
+				}
 			}
 
 			return new JSONObject()
