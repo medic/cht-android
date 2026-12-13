@@ -3,7 +3,7 @@
 	<string name="app_name">PRTP Gandaki</string>
 
 	<string name="scheme" translatable="false">https</string>
-	<string name="app_host" translatable="false">gandaki.app.medicmobile.org</string>
+	<string name="app_host" translatable="false">prtp.gandaki.gov.np</string>
   <bool name="allowCustomHosts">True</bool>
 
 	<string name="txtAppUrl">CHT server URL</string>
