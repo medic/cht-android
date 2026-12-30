@@ -22,6 +22,7 @@ import org.json.JSONObject;
 import java.io.File;
 import java.util.Map;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 final class Utils {
 	private Utils() {}
@@ -46,7 +47,7 @@ final class Utils {
 		// android.net.Uri doesn't give us a host for URLs like blob:https://some-project.dev.medicmobile.org/abc-123
 		// so we might as well just regex the URL string
 		if (appUrl != null && uriToTest != null) {
-			return uriToTest.matches("^(blob:)?" + appUrl + "/.*$");
+			return uriToTest.matches("^(blob:)?" + Pattern.quote(appUrl) + "/.*$");
 		}
 		return false;
 	}
