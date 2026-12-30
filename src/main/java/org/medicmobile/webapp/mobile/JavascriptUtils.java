@@ -17,7 +17,9 @@ final class JavascriptUtils {
 
 	private static String jsEscape(Object s) {
 		return s.toString()
-				.replaceAll("'",  "\\'")
-				.replaceAll("\n", "\\n");
+				.replace("\\", "\\\\")
+				.replace("'", "\\'")
+				.replace("\n", "\\n")
+				.replace("\r", "\\r");
 	}
 }
