@@ -60,6 +60,8 @@ public class UtilsTest {
 	public void isUrlRelated_badUrls() {
 		final String[] badUrls = {
 			"https://bad.domain/medic/_design/medic/_rewrite",
+			"https://exampleXcom/medic/_design/medic/_rewrite",
+			"blob:https://exampleXcom/medic/_design/medic/_rewrite",
 			"blob:https://bad.domain/medic/_design/medic/_rewrite",
 			"tel:0040755458697",
 			"sms:0040733898569&body=Thisisthesmsbody",
